@@ -1,5 +1,5 @@
 # If you don't have carData installed yet, uncomment and run the line below
-# install.packages(carData)
+install.packages("carData")
 library(carData)
 data(Salaries)
 attach(Salaries)
@@ -40,3 +40,20 @@ qt(0.95, 394)
 qt(0.95, 394)
 
 qt(0.975, 394)
+
+summary(model1)$r.squared
+
+summary(model2)$r.squared
+
+summary(mr_model)$r.squared
+
+Salaries = 89912.2 + 1562.9PHD - 629.1SERVICE
+# This means salary is expected to increase by 1562.9 for every increase in year since phd, whilst controlling for 
+# years since PHD as it is a con founder
+# PHD can also be controlled so salary would decrease by 629.1 for every year in service
+# whilst controlling for (keeping) years since PHD constant
+
+# mr model has the highest r squared and is therefore the best and most accurate model
+
+# as the f-value < f statistic we should not use the model because p > 0.05 
+# this means the predictor has no linear effect so you fail  to reject the null hyopthesis
